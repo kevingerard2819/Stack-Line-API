@@ -2,7 +2,7 @@
 
 Django REST Framework API for a 24-location warehouse, with database-enforced location ownership, role permissions, inventory operations, movement history, and demo data.
 
-UI source and primary documentation: [Stack-Line](https://github.com/kevingerard2819/Stack-Line). API destination: [Stack-Line-API](https://github.com/kevingerard2819/Stack-Line-API). Source upload is pending working GitHub write authentication.
+UI source and primary documentation: [Stack-Line](https://github.com/kevingerard2819/Stack-Line). API destination: [Stack-Line-API](https://github.com/kevingerard2819/Stack-Line-API). Both public repositories contain the source code.
 
 ## Runtime and setup
 
