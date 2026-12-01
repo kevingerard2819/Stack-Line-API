@@ -65,6 +65,8 @@ The integration suite lives in the UI repository and tests this running API. See
 
 ## Hosted operation
 
+For Render, see [DEPLOY_RENDER.md](DEPLOY_RENDER.md) and the free-tier `render.yaml` blueprint. Hosted resources have not yet been created or verified.
+
 The supplied Dockerfile/Procfile use Gunicorn on Linux. Supply a durable PostgreSQL `DATABASE_URL`, production settings, exact CORS origin, and all demo credentials privately. Run migrations and `seed_demo` once during setup; do not seed on every web request or worker boot. For Docker, migrations run at container startup; seeding remains an explicit operator command.
 
 SQLite is supported for evaluation but is not an acceptable hosted database on an ephemeral filesystem. PostgreSQL deployment has not yet been exercised. No hardware integration, email delivery, backup service, or scheduled snapshot service is installed.
