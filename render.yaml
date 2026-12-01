@@ -16,7 +16,7 @@ services:
     region: singapore
     repo: https://github.com/kevingerard2819/Stack-Line-API
     branch: main
-    autoDeployTrigger: off
+    autoDeployTrigger: "off"
     buildCommand: pip install -r requirements.txt && python manage.py migrate --noinput && python manage.py seed_demo
     startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --access-logfile -
     healthCheckPath: /health/

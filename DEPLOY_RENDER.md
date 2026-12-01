@@ -11,6 +11,6 @@
 
 The blueprint disables automatic deploys so changes after the submitted commit do not silently replace the evaluated version. Trigger later deployments deliberately. Do not set `SQLITE_PATH` on the hosted service; it deliberately overrides `DATABASE_URL` for local evaluation.
 
-This blueprint follows Render's [Blueprint reference](https://render.com/docs/blueprint-spec) and [Django deployment guidance](https://render.com/docs/deploy-django). The source has been prepared, but schema acceptance and hosted runtime behavior must be verified in the target account.
+This blueprint follows Render's [Blueprint reference](https://render.com/docs/blueprint-spec) and [Django deployment guidance](https://render.com/docs/deploy-django). Local validation against Render's official JSON Schema passed on December 1, 2026. Workspace eligibility, resource creation and hosted runtime behavior still require verification in the target account.
 
 Render's [Free instance documentation](https://render.com/docs/free) describes sleep, usage limits and a 30-day free database expiry. Keep the demo available for the required 14 days after submission where the provider permits. Preserve the source and contact the coordinator if access expires or the provider fails; do not buy an upgrade.
