@@ -65,10 +65,12 @@ The integration suite lives in the UI repository and tests this running API. See
 
 ## Hosted operation
 
-For Render, see [DEPLOY_RENDER.md](DEPLOY_RENDER.md) and the free-tier `render.yaml` blueprint. Hosted resources have not yet been created or verified.
+For Render, see [DEPLOY_RENDER.md](DEPLOY_RENDER.md) and the free-tier `render.yaml` blueprint. The API is deployed at `https://stackline-kevingerard2819-api.onrender.com` with Free PostgreSQL. Readiness and hosted browser workflows, including restart persistence, were verified.
 
 The supplied Dockerfile/Procfile use Gunicorn on Linux. Supply a durable PostgreSQL `DATABASE_URL`, production settings, exact CORS origin, and all demo credentials privately. Run migrations and `seed_demo` once during setup; do not seed on every web request or worker boot. For Docker, migrations run at container startup; seeding remains an explicit operator command.
 
-SQLite is supported for evaluation but is not an acceptable hosted database on an ephemeral filesystem. PostgreSQL deployment has not yet been exercised. No hardware integration, email delivery, backup service, or scheduled snapshot service is installed.
+SQLite is supported for evaluation but is not an acceptable hosted database on an ephemeral filesystem. The hosted PostgreSQL deployment was exercised through all three roles and a load/restart/unload sequence; the automated suite was run locally on SQLite. No hardware integration, email delivery, backup service, or scheduled snapshot service is installed.
 
 `python manage.py snapshot_occupancy` records today's UTC occupancy. Run near 23:59 UTC if you want closing snapshots. Earlier recorded dates are then returned as actual snapshots; absent past days are shown as missing. The initial six past days are clearly marked synthetic samples.
+
+Hosted UI/login: [https://stackline-kevingerard2819.onrender.com](https://stackline-kevingerard2819.onrender.com/). Free-tier sleep, 30-day database expiry and non-browser edge challenges are documented in the [UI README](https://github.com/kevingerard2819/Stack-Line/blob/main/README.md).

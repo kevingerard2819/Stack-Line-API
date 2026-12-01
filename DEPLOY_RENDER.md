@@ -1,6 +1,6 @@
 # Render API deployment
 
-`render.yaml` defines a Free Python service and Free PostgreSQL database. It does not deploy the frontend or claim to have created any hosted resources.
+`render.yaml` defines a Free Python service and Free PostgreSQL database. It provisions the API and database; the frontend was deployed separately as a Render Static Site. The current deployment is live and hosted browser checks passed.
 
 1. Push the API source to `https://github.com/kevingerard2819/Stack-Line-API`.
 2. In an authenticated Render workspace eligible for free resources, create a Blueprint from this repository. The configuration explicitly selects Free compute/database plans. Do not provide a payment card or purchase an upgrade for this assessment.
@@ -11,6 +11,6 @@
 
 The blueprint disables automatic deploys so changes after the submitted commit do not silently replace the evaluated version. Trigger later deployments deliberately. Do not set `SQLITE_PATH` on the hosted service; it deliberately overrides `DATABASE_URL` for local evaluation.
 
-This blueprint follows Render's [Blueprint reference](https://render.com/docs/blueprint-spec) and [Django deployment guidance](https://render.com/docs/deploy-django). Local validation against Render's official JSON Schema passed on December 1, 2026. Workspace eligibility, resource creation and hosted runtime behavior still require verification in the target account.
+This blueprint follows Render's [Blueprint reference](https://render.com/docs/blueprint-spec) and [Django deployment guidance](https://render.com/docs/deploy-django). Local validation against Render's official JSON Schema passed on December 1, 2026. Render accepted the Blueprint in the target workspace, created the Free resources, and the hosted browser workflows and restart-persistence check passed.
 
 Render's [Free instance documentation](https://render.com/docs/free) describes sleep, usage limits and a 30-day free database expiry. Keep the demo available for the required 14 days after submission where the provider permits. Preserve the source and contact the coordinator if access expires or the provider fails; do not buy an upgrade.
