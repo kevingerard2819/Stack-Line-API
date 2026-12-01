@@ -37,16 +37,12 @@ class Login(APIView):
         if token.created < timezone.now() - timedelta(hours=12):
             token.delete()
             token = Token.objects.create(user=user)
-        return Response({'token': token.key, 'user': user_data(user)})
+        return Response({'token': token.key})
 
 class Logout(APIView):
     def post(self, request):
         request.auth.delete()
         return Response(status=204)
-
-class Me(APIView):
-    def get(self, request):
-        return Response(user_data(request.user))
 
 class Warehouse(APIView):
     def get(self, request):
@@ -58,7 +54,7 @@ class Warehouse(APIView):
             'locations': rows, 'occupied': sum(row['pallet'] is not None for row in rows), 'capacity': 24,
             'user': user_data(request.user), 'updated_at': timezone.now(),
             'shuttle': {'identifier': shuttle.identifier, 'status': shuttle.status, 'battery': shuttle.battery} if shuttle else None,
-            'movements': [{'id': m.id, 'action': m.action, 'number': m.pallet.number, 'product': m.pallet.product, 'location': m.location_id, 'actor': m.actor.username, 'created_at': m.created_at} for m in movements],
+            'movements': [{'id': m.id, 'action': m.action, 'number': m.pallet.number, 'location': m.location_id, 'actor': m.actor.username, 'created_at': m.created_at} for m in movements],
         })
 
 class Load(APIView):
@@ -111,7 +107,7 @@ class Analytics(APIView):
             item = records.get(day)
             count = occupied if days_ago == 0 else item.occupied if item else None
             history.append({'day': day.isoformat(), 'occupied': count, 'free': 24 - count if count is not None else None, 'source': 'live' if days_ago == 0 else item.source if item else 'missing'})
-        return Response({'history': history, 'occupied': occupied, 'free': 24 - occupied, 'total_movements': Movement.objects.count(), 'total_units': sum(Location.objects.filter(pallet__isnull=False).values_list('pallet__quantity', flat=True))})
+        return Response({'history': history, 'total_movements': Movement.objects.count(), 'total_units': sum(Location.objects.filter(pallet__isnull=False).values_list('pallet__quantity', flat=True))})
 
 class Users(APIView):
     permission_classes = [AdminPermission]

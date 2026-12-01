@@ -47,9 +47,8 @@ Requests and responses use JSON. Protected requests require `Authorization: Toke
 | Method and path | Access | Purpose |
 | --- | --- | --- |
 | `GET /health/` or `/` | Public | Database connectivity check |
-| `POST /api/auth/login/` | Public | `{username,password}` → token and user |
+| `POST /api/auth/login/` | Public | `{username,password}` → token; warehouse state supplies the current user |
 | `POST /api/auth/logout/` | Authenticated | Revoke token |
-| `GET /api/auth/me/` | Authenticated | Current user |
 | `GET /api/warehouse/` | All roles | Locations with nested pallets, current counts, shuttle, 12 latest movements |
 | `POST /api/loads/` | Admin, technician | `{number,barcode,product,quantity,location}` |
 | `POST /api/unloads/` | Admin, technician | `{location,pallet_id}`; ID protects against a stale selection |
@@ -67,10 +66,10 @@ The integration suite lives in the UI repository and tests this running API. See
 
 For Render, see [DEPLOY_RENDER.md](DEPLOY_RENDER.md) and the free-tier `render.yaml` blueprint. The API is deployed at `https://stackline-kevingerard2819-api.onrender.com` with Free PostgreSQL. Readiness and hosted browser workflows, including restart persistence, were verified.
 
-The supplied Dockerfile/Procfile use Gunicorn on Linux. Supply a durable PostgreSQL `DATABASE_URL`, production settings, exact CORS origin, and all demo credentials privately. Run migrations and `seed_demo` once during setup; do not seed on every web request or worker boot. For Docker, migrations run at container startup; seeding remains an explicit operator command.
+The Render blueprint is the deployment configuration. It installs requirements, applies migrations and seeds demo data during a build, then starts Gunicorn. Ordinary service restarts do not seed or revoke sessions. Supply a durable PostgreSQL `DATABASE_URL`, production settings, the exact CORS origin and demo credentials privately. Local evaluation uses `runserver`; unused Docker and Procfile alternatives are deliberately omitted.
 
 SQLite is supported for evaluation but is not an acceptable hosted database on an ephemeral filesystem. The hosted PostgreSQL deployment was exercised through all three roles and a load/restart/unload sequence; the automated suite was run locally on SQLite. No hardware integration, email delivery, backup service, or scheduled snapshot service is installed.
 
-`python manage.py snapshot_occupancy` records today's UTC occupancy. Run near 23:59 UTC if you want closing snapshots. Earlier recorded dates are then returned as actual snapshots; absent past days are shown as missing. The initial six past days are clearly marked synthetic samples.
+The chart reads stored sample history for the preceding six UTC dates and live occupancy for today. Missing dates remain missing; existing stored source labels are preserved. Historical snapshot collection is outside this assessment's implemented scope.
 
 Hosted UI/login: [https://stackline-kevingerard2819.onrender.com](https://stackline-kevingerard2819.onrender.com/). Free-tier sleep, 30-day database expiry and non-browser edge challenges are documented in the [UI README](https://github.com/kevingerard2819/Stack-Line/blob/main/README.md).
